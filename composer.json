@@ -1,6 +1,7 @@
 {
     "name": "surfacephp/offline-sync",
     "description": "Persistent offline records and incremental synchronization for SurfacePHP",
+    "type": "library",
     "license": "MIT",
     "require": {"php": "^8.4", "surfacephp/surface": ">=0.5.0 <2.0"},
     "autoload": {"psr-4": {"Surface\\OfflineSync\\": "src/"}}

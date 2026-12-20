@@ -1,12 +1,21 @@
-# SurfacePHP Offline Sync
+<p align="center">
+  <a href="https://github.com/SurfacePHP/surface"><img src="docs/banner.svg" alt="SurfacePHP Offline Sync" width="100%"></a>
+</p>
+
+<p align="center"><strong>Persistent offline records and incremental synchronization for SurfacePHP</strong></p>
+
+<p align="center">
+  <a href="https://packagist.org/packages/surfacephp/offline-sync"><img alt="Packagist downloads" src="https://img.shields.io/packagist/dt/surfacephp/offline-sync?style=flat-square&amp;logo=packagist"></a>
+</p>
+
+<p align="center"><a href="LICENSE">MIT</a> · <a href="https://opencollective.com/surfacephp">Sponsor SurfacePHP</a></p>
 
 Persistent offline edits for small collections of JSON records. Pure PHP,
 using SurfacePHP's app-private `Storage` and file locks. No SQLite or native
 plugin registration required.
 
 ```sh
-composer config repositories.offline-sync vcs https://github.com/SurfacePHP/offline-sync.git
-composer require surfacephp/offline-sync:dev-main
+composer require surfacephp/offline-sync
 ```
 
 ```php
