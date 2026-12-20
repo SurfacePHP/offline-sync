@@ -20,9 +20,9 @@ composer require surfacephp/offline-sync
 
 ```php
 use Surface\Storage;
-use Surface\OfflineSync\SyncStore;
+use Surface\OfflineSync\OfflineSync;
 
-$notes = new SyncStore(new Storage('my.app'), "account:$accountId/notes");
+$notes = new OfflineSync(new Storage('my.app'), "account:$accountId/notes");
 $notes->put('note-12', ['title' => 'Bread']);
 $note = $notes->get('note-12');
 $batch = $notes->batch(50);

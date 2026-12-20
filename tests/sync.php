@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-use Surface\OfflineSync\SyncStore;
+use Surface\OfflineSync\OfflineSync;
 use Surface\Storage;
 
 require ($argv[1] ?? dirname(__DIR__) . '/vendor/autoload.php');
-require_once dirname(__DIR__) . '/src/SyncStore.php';
+require_once dirname(__DIR__) . '/src/OfflineSync.php';
 
 function check(bool $condition): void
 {
@@ -26,13 +26,13 @@ function reject(Closure $attempt): void
 $dir = sys_get_temp_dir() . '/surface-sync-' . bin2hex(random_bytes(8));
 putenv("SURFACE_DATA_DIR=$dir");
 try {
-    $a = new SyncStore(new Storage(), 'user:1/notes');
+    $a = new OfflineSync(new Storage(), 'user:1/notes');
     $id = $a->put('note', ['v' => 1]);
     reject(fn() => $a->sync(fn() => throw new RuntimeException('Offline')));
-    $b = new SyncStore(new Storage(), 'user:1/notes');
+    $b = new OfflineSync(new Storage(), 'user:1/notes');
     $batch = $b->batch();
     check($batch['mutations'][0]['id'] === $id && $b->get('note') === ['v' => 1]);
-    $other = new SyncStore(new Storage(), 'user:2/notes');
+    $other = new OfflineSync(new Storage(), 'user:2/notes');
     check($other->get('note') === null);
     $reply = ['ack' => [$id], 'cursor' => 'c1', 'changes' => [['key' => 'note', 'value' => ['v' => 2]]]];
     reject(fn() => $other->apply($batch, $reply));

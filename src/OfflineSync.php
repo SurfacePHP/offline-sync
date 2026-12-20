@@ -11,7 +11,7 @@ use Surface\Storage;
 use UnexpectedValueException;
 
 /** A complete-record outbox. The application owns transport and scheduling. */
-final class SyncStore
+final class OfflineSync
 {
     private readonly string $file;
 

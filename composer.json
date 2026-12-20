@@ -4,5 +4,6 @@
     "type": "library",
     "license": "MIT",
     "require": {"php": "^8.4", "surfacephp/surface": ">=0.5.0 <2.0"},
+    "extra": {"surfacephp": {"phpOnly": true}},
     "autoload": {"psr-4": {"Surface\\OfflineSync\\": "src/"}}
 }
